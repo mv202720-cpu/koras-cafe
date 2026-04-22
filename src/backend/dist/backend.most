@@ -1,0 +1,61 @@
+// Version: 1.0.0
+type Category__880125154 = {#burger; #momos; #others; #pizza; #shakes};
+type ItemSize__173592360 = {#full; #half; #large; #regular; #small};
+type MenuItem__344786435 =
+  {
+    category : Category__880125154;
+    description : Text;
+    id : Nat;
+    isBestSeller : Bool;
+    isVeg : Bool;
+    name : Text;
+    price : PriceVariant__300719961
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type OrderItem__396577793 =
+  {
+    itemId : Nat;
+    itemName : Text;
+    quantity : Nat;
+    size : ItemSize__173592360;
+    unitPrice : Nat
+  };
+type OrderStatus__136416157 =
+  {#confirmed; #delivered; #outForDelivery; #pending; #preparing};
+type Order__1002413030 =
+  {
+    address : Text;
+    couponCode : ?Text;
+    createdAt : Int;
+    customerName : Text;
+    discount : Nat;
+    items : [OrderItem__396577793];
+    orderId : Text;
+    paymentMethod : Text;
+    phone : Text;
+    status : OrderStatus__136416157;
+    subtotal : Nat;
+    totalAmount : Nat
+  };
+type PriceVariant__300719961 =
+  {
+    #halfFull : {full : Nat; half : Nat};
+    #single : Nat;
+    #twoSizes : {large : Nat; small : Nat}
+  };
+actor {
+  stable menuItems :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MenuItem__344786435]];
+      var elementIndex : Nat__490723111
+    };
+  stable var orderCounter : Nat;
+  stable orders :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Order__1002413030]];
+      var elementIndex : Nat__490723111
+    }
+};

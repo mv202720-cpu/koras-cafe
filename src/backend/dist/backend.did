@@ -1,0 +1,71 @@
+type PriceVariantPublic = 
+ variant {
+   halfFull: record {
+               full: nat;
+               half: nat;
+             };
+   single: nat;
+   twoSizes: record {
+               large: nat;
+               small: nat;
+             };
+ };
+type OrderResult = 
+ variant {
+   err: text;
+   ok: record {
+         estimatedDelivery: text;
+         orderId: text;
+         totalAmount: nat;
+       };
+ };
+type OrderPublic = 
+ record {
+   address: text;
+   couponCode: opt text;
+   createdAt: int;
+   customerName: text;
+   discount: nat;
+   items: vec OrderItemInput;
+   orderId: text;
+   paymentMethod: text;
+   phone: text;
+   status: text;
+   subtotal: nat;
+   totalAmount: nat;
+ };
+type OrderItemInput = 
+ record {
+   itemId: nat;
+   itemName: text;
+   quantity: nat;
+   size: text;
+   unitPrice: nat;
+ };
+type MenuItemPublic = 
+ record {
+   category: text;
+   description: text;
+   id: nat;
+   isBestSeller: bool;
+   isVeg: bool;
+   name: text;
+   price: PriceVariantPublic;
+ };
+service : {
+  getAllOrders: () -> (vec OrderPublic) query;
+  getMenuItems: () -> (vec MenuItemPublic) query;
+  getMenuItemsByCategory: (category: text) -> (vec MenuItemPublic) query;
+  getOrder: (orderId: text) -> (opt OrderPublic) query;
+  placeOrder: (customerName: text, phone: text, address: text, itemInputs:
+   vec OrderItemInput, paymentMethod: text, couponCode: opt text) ->
+   (OrderResult);
+  validateCoupon: (code: text) ->
+   (variant {
+      err: text;
+      ok: record {
+            description: text;
+            discount: nat;
+          };
+    }) query;
+}

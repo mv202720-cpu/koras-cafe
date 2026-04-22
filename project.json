@@ -1,0 +1,26 @@
+{
+  "overview": "Premium food ordering website for Koras Cafe – The Healthy Momos Wala, Delhi. A Zomato/Swiggy-style app with full menu, cart, WhatsApp ordering, and checkout.",
+  "features": [
+    "Full menu with momos, burgers, pizza, shakes, and more",
+    "Shopping cart with quantity controls and coupon code (FLAT50)",
+    "WhatsApp ordering with auto-filled message",
+    "COD and UPI checkout flow",
+    "Fake order tracking with status progression",
+    "Hero banner, best sellers, reviews, and location sections",
+    "Mobile-first with bottom navigation bar",
+    "Light aesthetic design with orange accents"
+  ],
+  "category": "food-delivery",
+  "tags": [
+    "food",
+    "ordering",
+    "restaurant",
+    "momos",
+    "delhi",
+    "swiggy-style",
+    "cart",
+    "whatsapp",
+    "checkout"
+  ],
+  "last_updated": "2026-04-22T16:17:58.504Z"
+}
